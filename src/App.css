@@ -1,120 +1,1132 @@
 @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap');
 
+/* =========================================
+   GLOBAL
+========================================= */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
 body {
   font-family: 'Kalam', cursive;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.25), transparent 30%),
+    radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.18), transparent 35%),
+    linear-gradient(135deg, #080b25, #151044 45%, #240c4e);
+
   min-height: 100vh;
+}
+
+
+/* =========================================
+   BACKGROUND LIGHT EFFECTS
+========================================= */
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(2px);
+}
+
+body::before {
+  width: 280px;
+  height: 280px;
+  top: 5%;
+  left: -100px;
+
+  background: rgba(0, 229, 255, 0.13);
+
+  animation: floatingOrb 8s ease-in-out infinite;
+}
+
+body::after {
+  width: 330px;
+  height: 330px;
+  right: -120px;
+  bottom: -80px;
+
+  background: rgba(168, 85, 247, 0.16);
+
+  animation: floatingOrb 10s ease-in-out infinite reverse;
+}
+
+
+/* =========================================
+   COMMON PAGE
+========================================= */
+
+.game-page,
+.instructions-page {
+  min-height: 100vh;
+  width: 100%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+
+  padding: 30px 20px;
+
+  perspective: 1200px;
 }
+
+
+/* =========================================
+   INSTRUCTIONS CARD
+========================================= */
+
+.instructions-card {
+  width: 100%;
+  max-width: 650px;
+
+  padding: 38px;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14),
+      rgba(255, 255, 255, 0.05)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 35px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+  transform-style: preserve-3d;
+
+  animation: card3DEnter 0.8s cubic-bezier(.2, .8, .2, 1);
+
+  position: relative;
+}
+
+.instructions-card::before {
+  content: '';
+
+  position: absolute;
+
+  top: -1px;
+  left: 15%;
+  width: 70%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00e5ff,
+    #a855f7,
+    transparent
+  );
+
+  box-shadow:
+    0 0 15px rgba(0, 229, 255, 0.7);
+}
+
+
+/* =========================================
+   INSTRUCTION HEADER
+========================================= */
+
+.instructions-header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  transform: translateZ(25px);
+}
+
+.game-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 14px;
+
+  font-size: 31px;
+
+  margin-bottom: 10px;
+
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+.game-logo svg:first-child {
+  color: #00e5ff;
+
+  filter:
+    drop-shadow(0 0 7px rgba(0, 229, 255, 0.8));
+}
+
+.game-logo svg:last-child {
+  color: #c084fc;
+
+  filter:
+    drop-shadow(0 0 7px rgba(192, 132, 252, 0.8));
+}
+
+.instructions-header h1 {
+  font-size: 3rem;
+  letter-spacing: 3px;
+
+  margin-bottom: 5px;
+
+  text-shadow:
+    0 4px 0 #301066,
+    0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.instructions-header p {
+  font-size: 1.1rem;
+  opacity: 0.72;
+}
+
+
+/* =========================================
+   RULES
+========================================= */
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+
+  gap: 17px;
+
+  padding: 14px 17px;
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.10),
+      rgba(255, 255, 255, 0.035)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    0 7px 0 rgba(0, 0, 0, 0.18),
+    0 12px 22px rgba(0, 0, 0, 0.15);
+
+  transform: translateZ(15px);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.rule:hover {
+  transform:
+    translateZ(25px)
+    translateX(5px)
+    rotateX(2deg);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(0, 229, 255, 0.12),
+      rgba(168, 85, 247, 0.10)
+    );
+
+  box-shadow:
+    0 9px 0 rgba(0, 0, 0, 0.20),
+    0 16px 28px rgba(0, 0, 0, 0.25);
+}
+
+.rule-icon {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(0, 229, 255, 0.18),
+      rgba(168, 85, 247, 0.18)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  color: #7eeeff;
+
+  font-size: 18px;
+
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.20),
+    inset 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.rule-content h3 {
+  font-size: 1.15rem;
+  margin-bottom: 2px;
+}
+
+.rule-content p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  opacity: 0.68;
+}
+
+
+/* =========================================
+   WINNING EXAMPLE
+========================================= */
+
+.example {
+  margin-top: 24px;
+  padding: 16px;
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(0, 229, 255, 0.08),
+      rgba(168, 85, 247, 0.08)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.08);
+
+  transform: translateZ(20px);
+}
+
+.example-title {
+  display: block;
+
+  font-size: 0.95rem;
+
+  margin-bottom: 10px;
+
+  opacity: 0.7;
+}
+
+.example-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.example-x {
+  width: 39px;
+  height: 39px;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(0, 229, 255, 0.18),
+      rgba(255, 255, 255, 0.06)
+    );
+
+  color: #00e5ff;
+
+  font-size: 20px;
+
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.25),
+    0 7px 15px rgba(0, 229, 255, 0.12);
+
+  transform: translateY(-2px);
+}
+
+.example-text {
+  margin-left: 5px;
+
+  font-size: 1.1rem;
+  font-weight: 700;
+
+  color: #d8b4fe;
+}
+
+
+/* =========================================
+   START BUTTON
+========================================= */
+
+.start-btn {
+  width: 100%;
+
+  margin-top: 23px;
+
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 50px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #d9f9ff
+    );
+
+  color: #291052;
+
+  font-family: 'Kalam', cursive;
+
+  font-size: 1.3rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 9px;
+
+  box-shadow:
+    0 7px 0 #9fbac3,
+    0 13px 25px rgba(0, 0, 0, 0.3);
+
+  transform: translateZ(25px);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.start-btn:hover {
+  transform:
+    translateZ(35px)
+    translateY(-3px);
+
+  box-shadow:
+    0 10px 0 #9fbac3,
+    0 20px 35px rgba(0, 0, 0, 0.35);
+}
+
+.start-btn:active {
+  transform:
+    translateZ(15px)
+    translateY(4px);
+
+  box-shadow:
+    0 3px 0 #9fbac3,
+    0 7px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================
+   GAME CARD
+========================================= */
 
 .game {
+  position: relative;
+
   text-align: center;
-  padding: 2rem;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  width: 100%;
+  max-width: 400px;
+
+  padding: 35px 27px 30px;
+
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.13),
+      rgba(255, 255, 255, 0.045)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px rgba(255, 255, 255, 0.12);
+
+  transform-style: preserve-3d;
+
+  animation: card3DEnter 0.7s cubic-bezier(.2, .8, .2, 1);
 }
 
-h1 {
-  font-size: 2.6rem;
-  letter-spacing: 2px;
-  margin-bottom: 1rem;
-  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+.game::before {
+  content: '';
+
+  position: absolute;
+
+  top: -1px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00e5ff,
+    #a855f7,
+    transparent
+  );
+
+  box-shadow:
+    0 0 15px rgba(0, 229, 255, 0.7);
 }
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-btn {
+  position: absolute;
+
+  top: 16px;
+  left: 18px;
+
+  border: none;
+
+  background: transparent;
+
+  color: rgba(255, 255, 255, 0.62);
+
+  font-family: 'Kalam', cursive;
+
+  font-size: 0.9rem;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  transition: 0.25s ease;
+}
+
+.back-btn:hover {
+  color: #00e5ff;
+
+  transform: translateX(-3px);
+
+  text-shadow:
+    0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+
+/* =========================================
+   GAME TITLE
+========================================= */
+
+.game h1 {
+  font-size: 2.7rem;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 17px;
+
+  text-shadow:
+    0 4px 0 #301066,
+    0 8px 20px rgba(0, 0, 0, 0.45);
+
+  transform: translateZ(30px);
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
 
 .status {
-  font-size: 1.4rem;
-  margin-bottom: 1.4rem;
+  min-height: 43px;
+
+  margin-bottom: 21px;
+
+  padding: 7px 18px;
+
+  border-radius: 50px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.15);
-  padding: 0.4rem 1.2rem;
-  border-radius: 50px;
-  min-height: 3rem;
+
+  gap: 8px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.055)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 5px 12px rgba(0, 0, 0, 0.15);
+
+  font-size: 1.25rem;
+
+  transform: translateZ(22px);
+
+  transition: 0.3s ease;
 }
 
 .status-win {
-  background: rgba(46, 204, 113, 0.35);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0, 229, 255, 0.16),
+      rgba(168, 85, 247, 0.20)
+    );
+
+  border-color: rgba(0, 229, 255, 0.28);
+
+  box-shadow:
+    0 0 20px rgba(0, 229, 255, 0.16),
+    inset 0 1px rgba(255, 255, 255, 0.15);
+
   font-weight: 700;
 }
 
 .status-icon {
-  color: #fff;
+  font-size: 18px;
 }
+
+
+/* =========================================
+   3D BOARD
+========================================= */
 
 .board {
   display: grid;
-  grid-template-columns: repeat(3, 100px);
-  grid-template-rows: repeat(3, 100px);
+
+  grid-template-columns: repeat(3, 1fr);
+
   gap: 12px;
-  margin-bottom: 1.6rem;
+
+  width: 100%;
+
+  margin-bottom: 23px;
+
+  transform-style: preserve-3d;
+
+  transform:
+    perspective(900px)
+    rotateX(5deg);
+
+  transition: transform 0.3s ease;
 }
 
+.board:hover {
+  transform:
+    perspective(900px)
+    rotateX(2deg);
+}
+
+
+/* =========================================
+   3D SQUARE
+========================================= */
+
 .square {
-  width: 100px;
-  height: 100px;
-  font-size: 3rem;
-  background: rgba(255, 255, 255, 0.15);
+  width: 100%;
+  aspect-ratio: 1;
+
   border: none;
+
   border-radius: 16px;
-  color: #fff;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.055)
+    );
+
+  color: #ffffff;
+
   cursor: pointer;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  font-size: 2.8rem;
+
+  position: relative;
+
+  transform-style: preserve-3d;
+
+  box-shadow:
+    0 8px 0 rgba(4, 5, 25, 0.45),
+    0 13px 20px rgba(0, 0, 0, 0.22),
+    inset 0 1px rgba(255, 255, 255, 0.13);
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
+
+/* top shine */
+
+.square::before {
+  content: '';
+
+  position: absolute;
+
+  top: 5px;
+  left: 10%;
+
+  width: 80%;
+  height: 2px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  pointer-events: none;
+}
+
+
+/* Hover */
 
 .square:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-3px);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(0, 229, 255, 0.16),
+      rgba(168, 85, 247, 0.14)
+    );
+
+  transform:
+    translateY(-7px)
+    translateZ(12px)
+    rotateX(5deg)
+    rotateY(-4deg);
+
+  box-shadow:
+    0 14px 0 rgba(4, 5, 25, 0.45),
+    0 20px 30px rgba(0, 0, 0, 0.28),
+    0 0 18px rgba(0, 229, 255, 0.08);
 }
 
-.square.highlight {
-  background: rgba(46, 204, 113, 0.35);
+
+/* Click */
+
+.square:active {
+  transform:
+    translateY(4px)
+    translateZ(0)
+    scale(0.97);
+
+  box-shadow:
+    0 3px 0 rgba(4, 5, 25, 0.45),
+    0 7px 12px rgba(0, 0, 0, 0.2);
 }
+
+
+/* =========================================
+   X AND O ANIMATION
+========================================= */
+
+.square svg {
+  animation: symbolPop 0.35s cubic-bezier(.17, .67, .35, 1.4);
+
+  transform: translateZ(18px);
+
+  filter:
+    drop-shadow(0 5px 5px rgba(0, 0, 0, 0.35));
+}
+
+
+/* X */
+
+.square svg:first-child {
+  color: #00e5ff;
+
+  filter:
+    drop-shadow(0 0 8px rgba(0, 229, 255, 0.55))
+    drop-shadow(0 5px 5px rgba(0, 0, 0, 0.35));
+}
+
+
+/* O */
+
+.square svg:last-child {
+  color: #c084fc;
+
+  filter:
+    drop-shadow(0 0 8px rgba(192, 132, 252, 0.55))
+    drop-shadow(0 5px 5px rgba(0, 0, 0, 0.35));
+}
+
+
+/* =========================================
+   WINNING SQUARE
+========================================= */
+
+.square.highlight {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(0, 229, 255, 0.28),
+      rgba(168, 85, 247, 0.30)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  animation:
+    winningPulse 1s ease-in-out infinite;
+
+  box-shadow:
+    0 9px 0 rgba(4, 5, 25, 0.40),
+    0 0 25px rgba(0, 229, 255, 0.32),
+    inset 0 0 20px rgba(255, 255, 255, 0.06);
+}
+
+
+/* =========================================
+   CONTROLS
+========================================= */
 
 .controls {
   display: flex;
-  gap: 1rem;
+
   justify-content: center;
+
+  gap: 13px;
+
+  transform: translateZ(20px);
 }
 
+
+/* =========================================
+   BUTTON
+========================================= */
+
 .btn {
-  font-family: 'Kalam', cursive;
-  font-size: 1.2rem;
-  padding: 0.6rem 1.6rem;
   border: none;
+
   border-radius: 50px;
-  background: #fff;
-  color: #764ba2;
+
+  padding: 10px 22px;
+
+  font-family: 'Kalam', cursive;
+
+  font-size: 1.1rem;
+
+  font-weight: 700;
+
   cursor: pointer;
+
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  transition: all 0.2s ease;
+  justify-content: center;
+
+  gap: 7px;
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.undo-btn {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.72),
+      rgba(210, 220, 255, 0.65)
+    );
+
+  color: #55338b;
+
+  box-shadow:
+    0 5px 0 #8e89a7,
+    0 9px 15px rgba(0, 0, 0, 0.2);
+}
+
+.new-game-btn {
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #dffaff
+    );
+
+  color: #55338b;
+
+  box-shadow:
+    0 5px 0 #9fbac3,
+    0 9px 15px rgba(0, 0, 0, 0.2);
 }
 
 .btn:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transform:
+    translateY(-4px)
+    translateZ(10px);
+
+  box-shadow:
+    0 8px 0 #8e89a7,
+    0 15px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+
+  box-shadow:
+    0 2px 0 #8e89a7,
+    0 5px 10px rgba(0, 0, 0, 0.2);
 }
 
 .btn:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: not-allowed;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes card3DEnter {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(35px)
+      rotateX(12deg)
+      rotateY(-4deg)
+      scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      rotateX(0)
+      rotateY(0)
+      scale(1);
+  }
+}
+
+
+@keyframes symbolPop {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateZ(0)
+      scale(0.2)
+      rotateY(180deg);
+  }
+
+  70% {
+    transform:
+      translateZ(22px)
+      scale(1.15)
+      rotateY(0deg);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateZ(18px)
+      scale(1)
+      rotateY(0deg);
+  }
+}
+
+
+@keyframes winningPulse {
+  0%,
+  100% {
+    transform:
+      translateZ(4px)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translateZ(15px)
+      scale(1.04);
+  }
+}
+
+
+@keyframes floatingOrb {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate3d(35px, -25px, 0)
+      scale(1.08);
+  }
+}
+
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .game-page,
+  .instructions-page {
+    padding: 18px 12px;
+  }
+
+  .instructions-card {
+    padding: 27px 18px;
+    border-radius: 23px;
+  }
+
+  .instructions-header h1 {
+    font-size: 2.4rem;
+  }
+
+  .instructions-header p {
+    font-size: 1rem;
+  }
+
+  .rule {
+    padding: 12px;
+
+    gap: 12px;
+  }
+
+  .rule-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  .rule-content h3 {
+    font-size: 1rem;
+  }
+
+  .rule-content p {
+    font-size: 0.84rem;
+  }
+
+  .example-x {
+    width: 35px;
+    height: 35px;
+  }
+
+  .game {
+    max-width: 355px;
+
+    padding:
+      34px 19px 26px;
+
+    border-radius: 23px;
+  }
+
+  .game h1 {
+    font-size: 2.35rem;
+  }
+
+  .square {
+    font-size: 2.4rem;
+  }
+
+  .controls {
+    gap: 9px;
+  }
+
+  .btn {
+    font-size: 1rem;
+    padding: 9px 17px;
+  }
+}
+
+
+@media (max-width: 380px) {
+
+  .instructions-header h1 {
+    font-size: 2.1rem;
+  }
+
+  .instructions-card {
+    padding: 24px 14px;
+  }
+
+  .game {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .game h1 {
+    font-size: 2.1rem;
+  }
+
+  .square {
+    font-size: 2.1rem;
+    border-radius: 13px;
+  }
+
+  .back-btn {
+    font-size: 0.78rem;
+  }
+
+  .btn {
+    padding: 8px 14px;
+  }
 }
